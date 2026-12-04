@@ -1,0 +1,252 @@
+/* Shared tokens and building blocks for every demo screen. Screen-specific
+   rules live in demo-<screen>.css next to the screen's tsx. */
+:root {
+  --d-yellow: #f9d136;
+  --d-yellow-press: #eec22a;
+  --d-yellow-soft: #f7f1a3;
+  --d-bg-gray: #eeeff1;
+  --d-text: #222222;
+  --d-text-sub: #666666;
+  --d-text-weak: #999999;
+  --d-line: #ebedec;
+  --d-blue: #2d6be4;
+  --d-red: #e0364a;
+  --d-header-h: 52px;
+}
+
+.d-screen {
+  position: absolute;
+  inset: 0;
+  padding-top: var(--status-h);
+  background: #fff;
+  color: var(--d-text);
+  font-family: Pretendard, "Pretendard Variable", -apple-system, sans-serif;
+  letter-spacing: -0.3px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-font-smoothing: antialiased;
+}
+.d-screen::-webkit-scrollbar {
+  display: none;
+}
+
+.d-screen button,
+.d-screen input {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.d-screen button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.d-header {
+  position: relative;
+  height: var(--d-header-h);
+  display: flex;
+  align-items: center;
+  padding: 0 20px 0 18px;
+  background: inherit;
+}
+.d-header__back {
+  width: 32px;
+  height: 32px;
+  margin-right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+}
+.d-header__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: #333;
+}
+.d-header__right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.d-iconbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+}
+
+.d-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.d-loading--on {
+  opacity: 1;
+}
+.d-loading__mark {
+  animation: d-bounce 0.6s ease-in-out infinite alternate;
+}
+.d-loading__dots {
+  display: flex;
+  gap: 5px;
+}
+.d-loading__dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  animation: d-dot 0.9s infinite;
+}
+.d-loading__dots i:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.d-loading__dots i:nth-child(3) {
+  animation-delay: 0.6s;
+}
+@keyframes d-bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+@keyframes d-dot {
+  0%,
+  100% {
+    background: rgba(255, 255, 255, 0.45);
+  }
+  33% {
+    background: #fff;
+  }
+}
+
+.d-push {
+  position: absolute;
+  top: 12px;
+  left: 9px;
+  right: 9px;
+  z-index: 120;
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: rgba(58, 58, 60, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #fff;
+  font-family: -apple-system, Pretendard, sans-serif;
+  animation: d-push-in 380ms cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  cursor: pointer;
+}
+.d-push__icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.d-push__body {
+  min-width: 0;
+  flex: 1;
+}
+.d-push__title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.d-push__time {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+}
+.d-push__line {
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@keyframes d-push-in {
+  from {
+    transform: translateY(-120%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.d-bankbadge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: Pretendard, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.d-toggle {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background: #d9d9d9;
+  transition: background 160ms;
+}
+.d-toggle--on {
+  background: #6b5b4b;
+}
+.d-toggle__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 160ms;
+}
+.d-toggle--on .d-toggle__knob {
+  transform: translateX(18px);
+}
+
+.d-btn-primary {
+  display: block;
+  width: 100%;
+  height: 70px;
+  background: var(--d-yellow);
+  color: #222;
+  font-size: 18px;
+  font-weight: 600;
+}
+.d-btn-primary:active {
+  background: var(--d-yellow-press);
+}
+.d-btn-primary:disabled {
+  background: #f1f1f1;
+  color: #bbb;
+}

@@ -1,0 +1,151 @@
+/*
+ * Coordinates are in CSS px measured on the 384x832 reference recording.
+ * The status bar is drawn over the app (like iOS): screens fill the whole
+ * phone and pad their content by var(--status-h).
+ */
+.phone-stage {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1c1c1e;
+}
+
+.phone {
+  --status-h: 56px;
+  --phone-w: 384px;
+  --phone-h: 832px;
+  position: relative;
+  width: var(--phone-w);
+  height: var(--phone-h);
+  overflow: hidden;
+  background: #fff;
+  border-radius: 44px;
+  box-shadow: 0 0 0 10px #0b0b0c, 0 0 0 12px #3a3a3c, 0 30px 80px rgba(0, 0, 0, 0.5);
+  isolation: isolate;
+}
+
+.phone__screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.phone__overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+.phone__overlays > * {
+  pointer-events: auto;
+}
+
+/* Exactly the reference size for frame-by-frame overlay comparisons. */
+.phone-stage--capture {
+  background: transparent;
+  min-height: 0;
+  display: block;
+}
+.phone-stage--capture .phone {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 500px) {
+  .phone-stage:not(.phone-stage--capture) {
+    display: block;
+    background: #fff;
+  }
+  .phone-stage:not(.phone-stage--capture) .phone {
+    --status-h: max(env(safe-area-inset-top), 20px);
+    --phone-w: 100vw;
+    --phone-h: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .phone-stage:not(.phone-stage--capture) .sb,
+  .phone-stage:not(.phone-stage--capture) .phone__home-indicator {
+    display: none;
+  }
+}
+
+.sb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--status-h);
+  z-index: 100;
+  pointer-events: none;
+  font-family: -apple-system, "SF Pro Text", Pretendard, sans-serif;
+}
+.sb--dark {
+  color: #000;
+}
+.sb--light {
+  color: #fff;
+}
+.sb__left {
+  position: absolute;
+  left: 35px;
+  top: 21px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sb__time {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  line-height: 20px;
+}
+.sb__mute {
+  width: 13px;
+  height: 13px;
+}
+.sb__island {
+  position: absolute;
+  left: 107px;
+  top: 14px;
+  width: 166px;
+  height: 35px;
+  border-radius: 18px;
+  background: #000;
+}
+.sb__right {
+  position: absolute;
+  right: 27px;
+  top: 24px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sb__signal {
+  width: 17px;
+  height: 11px;
+}
+.sb__net {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 14px;
+}
+.sb__battery {
+  width: 26px;
+  height: 13px;
+}
+
+.phone__home-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 134px;
+  height: 5px;
+  margin-left: -67px;
+  border-radius: 3px;
+  background: #000;
+  z-index: 100;
+  pointer-events: none;
+}
