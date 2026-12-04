@@ -20,8 +20,6 @@ export function useStatusTone(): StatusTone {
     () => tone
   );
 }
-
-/** Call from a screen to pick the status-bar text color while it is mounted. */
 export function useStatusBar(next: StatusTone) {
   useEffect(() => {
     const prev = tone;

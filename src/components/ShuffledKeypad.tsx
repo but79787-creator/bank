@@ -9,11 +9,6 @@ function shuffle(): string[] {
   return d;
 }
 
-/**
- * Secure number pad whose digit positions are re-shuffled every time it is
- * shown (and on demand), so taps can't be inferred from screen position.
- * Layout: 3x3 digits, then [reshuffle][last digit][backspace].
- */
 export default function ShuffledKeypad({
   onDigit,
   onBackspace,
@@ -31,14 +26,14 @@ export default function ShuffledKeypad({
       {keys.map((k, i) =>
         k === "shuffle" ? (
           <button key="shuffle" type="button" className="skp__key skp__key--fn" aria-label="재배열" onClick={reshuffle}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 12a8 8 0 1 1-2.34-5.66" />
-              <path d="M20 4v4.5h-4.5" />
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M19.75 13.7A7.9 7.9 0 1 1 16.2 5.5" />
+              <path d="M16.9 2.3 18 6.7l-4.4 2" />
             </svg>
           </button>
         ) : k === "back" ? (
           <button key="back" type="button" className="skp__key skp__key--fn" aria-label="지우기" onClick={onBackspace}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 12H5" />
               <path d="M11 6l-6 6 6 6" />
             </svg>

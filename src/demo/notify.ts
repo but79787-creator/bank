@@ -14,8 +14,6 @@ const subscribe = (l: () => void) => {
     listeners.delete(l);
   };
 };
-
-/** Shows the iOS-style push banner at the top of the phone for `ms`. */
 export function pushNotify(n: Omit<PushNotice, "id" | "time"> & { time?: string }, ms = 4500) {
   current = { id: ++seq, time: n.time ?? "지금", title: n.title, lines: n.lines };
   emit();

@@ -34,7 +34,6 @@ export type TxStatus = "normal" | "cancel" | "canceled";
 export type Transaction = {
   id: number;
   accountId: string;
-  /** KST, "YYYY-MM-DD HH:MM:SS" */
   occurredAt: string;
   kind: string;
   title: string;

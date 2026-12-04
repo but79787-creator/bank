@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import PhoneFrame from "./components/PhoneFrame";
 import DevPanel from "./dev-panel/DevPanel";
 import { LoadingLayer, PushBanner } from "./demo/common";
+import { NavLoadingRelease } from "./demo/nav";
 import DemoSplash from "./demo/DemoSplash";
 import DemoHome from "./demo/DemoHome";
 import DemoSend from "./demo/DemoSend";
@@ -37,6 +38,7 @@ function DemoApp() {
           <Route path="/tx/:id/receipt" element={<DemoTxReceipt />} />
           <Route path="*" element={<DemoHome />} />
         </Routes>
+        <NavLoadingRelease />
         {splash && <DemoSplash onDone={endSplash} />}
         <LoadingLayer />
         <PushBanner />

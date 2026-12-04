@@ -35,7 +35,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 50;
+  z-index: 110;
 }
 .phone__overlays > * {
   pointer-events: auto;
@@ -79,73 +79,79 @@
   z-index: 100;
   pointer-events: none;
   font-family: -apple-system, "SF Pro Text", Pretendard, sans-serif;
+  --sb-cut: #fff;
 }
 .sb--dark {
   color: #000;
 }
 .sb--light {
   color: #fff;
+  --sb-cut: transparent;
 }
-.sb__left {
+.sb > * {
   position: absolute;
-  left: 35px;
-  top: 21px;
-  height: 20px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
 }
 .sb__time {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
+  left: 35px;
+  top: 22px;
+  font-size: 15.5px;
+  font-weight: 700;
   line-height: 20px;
+  letter-spacing: 0;
+  transform: scaleX(0.9);
+  transform-origin: 0 50%;
 }
 .sb__mute {
-  width: 13px;
+  left: 72px;
+  top: 25px;
+  width: 12px;
   height: 13px;
 }
-.sb__island {
-  position: absolute;
-  left: 107px;
-  top: 14px;
-  width: 166px;
-  height: 35px;
-  border-radius: 18px;
-  background: #000;
+.sb__mute-gap,
+.sb__bolt {
+  stroke: var(--sb-cut);
 }
-.sb__right {
-  position: absolute;
-  right: 27px;
-  top: 24px;
-  height: 14px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
+.sb__island {
+  left: 100px;
+  top: 10px;
+  width: 180px;
+  height: 45px;
+  fill: #000;
 }
 .sb__signal {
-  width: 17px;
+  left: 287px;
+  top: 26px;
+  width: 18px;
   height: 11px;
 }
 .sb__net {
-  font-size: 14px;
+  left: 309px;
+  top: 24px;
+  font-size: 13.5px;
   font-weight: 600;
-  line-height: 14px;
+  line-height: 16px;
+  letter-spacing: 0;
 }
 .sb__battery {
-  width: 26px;
-  height: 13px;
+  left: 329px;
+  top: 23px;
+  width: 30px;
+  height: 16px;
 }
 
 .phone__home-indicator {
   position: absolute;
   left: 50%;
-  bottom: 8px;
-  width: 134px;
+  bottom: 3px;
+  width: 138px;
   height: 5px;
-  margin-left: -67px;
+  margin-left: -68px;
   border-radius: 3px;
   background: #000;
-  z-index: 100;
+  z-index: 120;
   pointer-events: none;
+  transition: opacity 500ms ease;
+}
+.phone__home-indicator--idle {
+  opacity: 0;
 }

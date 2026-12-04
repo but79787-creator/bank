@@ -25,8 +25,6 @@ export function useLoadingVisible() {
 }
 
 export const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-
-/** Runs `task` behind the loading layer, keeping it up for at least `minMs`. */
 export async function withLoading<T>(task: () => Promise<T>, minMs = 600): Promise<T> {
   showLoading();
   try {
@@ -36,8 +34,6 @@ export async function withLoading<T>(task: () => Promise<T>, minMs = 600): Promi
     hideLoading();
   }
 }
-
-/** Shows the loading layer while `active` is true (e.g. while a screen's data loads). */
 export function useLoadingWhile(active: boolean) {
   useEffect(() => {
     if (!active) return;

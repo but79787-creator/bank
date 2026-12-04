@@ -13,14 +13,10 @@ import "./demo-send.css";
 
 type Step = "recipient" | "amount" | "confirm";
 const STEPS: Step[] = ["recipient", "amount", "confirm"];
+const PUSH_DELAY_MS = 600;
 
 export type SendLocationState = { recipient?: Lookup; amount?: number } | null;
 
-/**
- * Send flow container. Each step is its own URL (`/send?step=amount`) so the
- * browser/back gesture walks back through the steps; the draft lives here.
- * `/send` can be opened with `state.recipient` to skip straight to the amount.
- */
 export default function DemoSend() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -83,7 +79,7 @@ export default function DemoSend() {
           `스마트폰출금 ${formatAmount(t.amount)} 잔액${formatAmount(result.account.balance)}`,
         ],
       });
-    }, 2000);
+    }, PUSH_DELAY_MS);
     navigate("/send/done", { replace: true, state: { result, draft } });
   };
 
@@ -107,6 +103,7 @@ export default function DemoSend() {
         {...ctx}
         draft={draft}
         onCancel={exit}
+        onChangeRecipient={() => toStep("recipient")}
         onConfirm={(amount) => {
           setDraft({ ...draft, amount });
           toStep("confirm");
