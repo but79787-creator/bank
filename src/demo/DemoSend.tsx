@@ -14,7 +14,7 @@ import "./demo-send.css";
 type Step = "recipient" | "amount" | "confirm";
 const STEPS: Step[] = ["recipient", "amount", "confirm"];
 
-export type SendLocationState = { recipient?: Lookup } | null;
+export type SendLocationState = { recipient?: Lookup; amount?: number } | null;
 
 /**
  * Send flow container. Each step is its own URL (`/send?step=amount`) so the
@@ -45,18 +45,19 @@ export default function DemoSend() {
   }, []);
 
   const startDraft = useCallback(
-    (r: Lookup) => {
+    (r: Lookup, amount = 0) => {
       if (!app) return;
-      setDraft({ ...r, amount: 0, recipientDisplay: app.user.name, myDisplay: r.holderName, memo: "" });
+      setDraft({ ...r, amount, recipientDisplay: app.user.name, myDisplay: r.holderName, memo: "" });
     },
     [app]
   );
 
   useEffect(() => {
-    const preset = (location.state as SendLocationState)?.recipient;
-    if (preset && app && !draft) {
-      startDraft(preset);
-      navigate("/send?step=amount", { replace: true });
+    const preset = location.state as SendLocationState;
+    if (preset?.recipient && app && !draft) {
+      const amount = preset.amount && preset.amount > 0 ? preset.amount : 0;
+      startDraft(preset.recipient, amount);
+      navigate(amount ? "/send?step=confirm" : "/send?step=amount", { replace: true });
     }
   }, [location.state, app, draft, startDraft, navigate]);
 
