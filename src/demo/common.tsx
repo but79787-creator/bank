@@ -170,8 +170,6 @@ export function PushBanner() {
 
 if (import.meta.env.DEV) Object.assign(window, { __push: pushNotify });
 
-export const UNSUPPORTED = "연습용 앱에서는 지원하지 않아요";
-
 const TOAST_MS = 1800;
 export function useToast() {
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);

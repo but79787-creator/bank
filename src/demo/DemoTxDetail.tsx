@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { useLocation, useNavigationType, useParams } from "react-router-dom";
 import { api, ApiError } from "../api/client";
 import type { Account, Lookup, Transaction } from "../api/types";
-import { Art, Header, IconButton, Screen, UNSUPPORTED, useToast } from "./common";
+import { Art, Header, IconButton, Screen, useToast } from "./common";
 import { digitsOnly, fmtFullTime, formatAmount } from "./bank";
 import { hideLoading, showLoading } from "./loading";
 import { useNav } from "./nav";
@@ -283,7 +283,7 @@ export default function DemoTxDetail() {
             </dl>
             {transfer && (
               <div className="txd-actions">
-                <button type="button" className="txd-action" onClick={() => toast.show(UNSUPPORTED)}>
+                <button type="button" className="txd-action">
                   <Art name="share" size={21} stroke={2} className="txd-action__icon" />
                   공유하기
                 </button>
@@ -341,14 +341,13 @@ export function DemoTxReceipt() {
   const { id = "" } = useParams();
   const { data, failed } = useTx(id);
   const { phase, snap, close } = useStackedScreen(!!data || failed);
-  const toast = useToast();
 
   const tx = data?.transaction;
   const account = data?.account;
   const ok = tx && account && isTransferOut(tx);
 
   return (
-    <Stack phase={phase} snap={snap} className="txr" overlay={toast.node}>
+    <Stack phase={phase} snap={snap} className="txr">
       <TxHeader title="이체확인증" onClose={close} />
       <div className="txr-body">
         {ok ? (
@@ -400,10 +399,10 @@ export function DemoTxReceipt() {
         )}
       </div>
       <div className="txr-actions">
-        <button type="button" className="txr-btn txr-btn--share" onClick={() => toast.show(UNSUPPORTED)}>
+        <button type="button" className="txr-btn txr-btn--share">
           공유
         </button>
-        <button type="button" className="txr-btn txr-btn--save" onClick={() => toast.show(UNSUPPORTED)}>
+        <button type="button" className="txr-btn txr-btn--save">
           이미지저장
         </button>
       </div>

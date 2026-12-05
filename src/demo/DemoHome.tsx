@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "
 import { useNavigationType } from "react-router-dom";
 import { api } from "../api/client";
 import type { Account, AppInfo } from "../api/types";
-import { Art, BankBadge, Screen, UNSUPPORTED, useToast } from "./common";
+import { Art, BankBadge, Screen, useToast } from "./common";
 import { accountTail, formatWon } from "./bank";
 import { useLoadingWhile } from "./loading";
 import { useNav } from "./nav";
@@ -117,25 +117,25 @@ export default function DemoHome() {
         <header className={`hm-header ${data ? "" : "hm-header--bare"}`}>
           {data && (
             <>
-              <button type="button" className="hm-grade" onClick={() => show(UNSUPPORTED)}>
+              <button type="button" className="hm-grade">
                 <span className="hm-grade__mark">{GRADE_MARK[data.app.user.grade] ?? data.app.user.grade.slice(0, 1)}</span>
                 {data.app.user.grade}
               </button>
-              <button type="button" className="hm-user" onClick={() => show(UNSUPPORTED)}>
+              <button type="button" className="hm-user">
                 {data.app.user.name}님
                 <Art name="chevronRight" size={22} stroke={1.8} />
               </button>
             </>
           )}
           <div className="hm-header__icons">
-            <button type="button" className="hm-hicon hm-hicon--bell" aria-label="알림" onClick={() => show(UNSUPPORTED)}>
+            <button type="button" className="hm-hicon hm-hicon--bell" aria-label="알림">
               <Art name="bell" size={26} stroke={1.6} />
               <i className="hm-hicon__dot" />
             </button>
-            <button type="button" className="hm-hicon" aria-label="검색" onClick={() => show(UNSUPPORTED)}>
+            <button type="button" className="hm-hicon" aria-label="검색">
               <Art name="search" size={25} stroke={1.75} />
             </button>
-            <button type="button" className="hm-hicon" aria-label="전체메뉴" onClick={() => show(UNSUPPORTED)}>
+            <button type="button" className="hm-hicon" aria-label="전체메뉴">
               <MenuIcon />
             </button>
           </div>
@@ -149,7 +149,7 @@ export default function DemoHome() {
                 <br />
                 이용 시간 변경 관련 안내
               </p>
-              <button type="button" className="hm-notice__more" onClick={() => show(UNSUPPORTED)}>
+              <button type="button" className="hm-notice__more">
                 자세히 보기
                 <Art name="chevronRight" size={14} stroke={1.9} />
               </button>
@@ -161,7 +161,7 @@ export default function DemoHome() {
           </div>
         )}
 
-        {data && <Promo visit={visit} onOpen={() => show(UNSUPPORTED)} />}
+        {data && <Promo visit={visit} onOpen={() => {}} />}
 
         <button type="button" className="hm-card hm-all" onClick={openHistory}>
           <span className="hm-all__label">내 계좌 전체보기</span>
@@ -184,11 +184,11 @@ export default function DemoHome() {
           </>
         )}
 
-        {data && stage >= 1 ? <MarketCard now={data.app.now} toast={show} /> : <div className="hm-skel hm-skel--block" />}
+        {data && stage >= 1 ? <MarketCard now={data.app.now} /> : <div className="hm-skel hm-skel--block" />}
 
         {data && stage >= 3 ? (
           <>
-            <button type="button" className="hm-card hm-assets" onClick={() => show(UNSUPPORTED)}>
+            <button type="button" className="hm-card hm-assets">
               <span className="hm-assets__icon" aria-hidden>
                 <i />
                 <i />
@@ -202,7 +202,7 @@ export default function DemoHome() {
                 ["적금", "26주 챌린지"],
                 ["포인트", "실습포인트 모으기"],
               ].map(([title, sub]) => (
-                <button key={title} type="button" className="hm-card hm-quick__item" onClick={() => show(UNSUPPORTED)}>
+                <button key={title} type="button" className="hm-card hm-quick__item">
                   <span className="hm-quick__title">{title}</span>
                   <span className="hm-quick__sub">{sub}</span>
                   <Art name="mascotDot" size={28} className="hm-quick__art" />
@@ -222,7 +222,7 @@ export default function DemoHome() {
         )}
         <div className="hm-tail" />
       </Screen>
-      <TabBar visit={visit} ready={data !== null} toast={show} />
+      <TabBar visit={visit} ready={data !== null} />
       {toastNode}
     </>
   );
@@ -361,7 +361,6 @@ function AccountCard({
             className="hm-btn"
             onClick={(e) => {
               e.stopPropagation();
-              toast(UNSUPPORTED);
             }}
           >
             재설정
@@ -385,7 +384,7 @@ function AccountCard({
         </div>
       )}
       <div className="hm-acct__foot">
-        <button type="button" className="hm-acct__setting" onClick={() => toast(UNSUPPORTED)}>
+        <button type="button" className="hm-acct__setting">
           <CogIcon />
           설정
         </button>
@@ -419,7 +418,7 @@ function marketStamp(now: string) {
   return `${date.replaceAll("-", ".")} ${time < MARKET_CLOSE ? time : MARKET_CLOSE}`;
 }
 
-function MarketCard({ now, toast }: { now: string; toast: (text: string) => void }) {
+function MarketCard({ now }: { now: string }) {
   const [stamp, setStamp] = useState(() => marketStamp(now));
   const [spinning, setSpinning] = useState(false);
   useEffect(() => setStamp(marketStamp(now)), [now]);
@@ -459,7 +458,7 @@ function MarketCard({ now, toast }: { now: string; toast: (text: string) => void
           </div>
         ))}
       </div>
-      <button type="button" className="hm-market__invest" onClick={() => toast(UNSUPPORTED)}>
+      <button type="button" className="hm-market__invest">
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
           <rect x="1" y="11" width="3.4" height="6" rx="0.6" fill="#f5a623" />
           <rect x="5.6" y="8.5" width="3.4" height="8.5" rx="0.6" fill="#f5a623" />
@@ -536,7 +535,7 @@ function TabIcon({ name }: { name: string }) {
   );
 }
 
-function TabBar({ visit, ready, toast }: { visit: number; ready: boolean; toast: (text: string) => void }) {
+function TabBar({ visit, ready }: { visit: number; ready: boolean }) {
   const [themeIdx, setThemeIdx] = useState(visit === 0 ? THEME_TABS.length - 1 : 0);
   const [cycle, setCycle] = useState(0);
   useEffect(() => {
@@ -558,12 +557,12 @@ function TabBar({ visit, ready, toast }: { visit: number; ready: boolean; toast:
   return (
     <nav className="hm-tabbar">
       {fixed.map((t) => (
-        <button key={t.label} type="button" className="hm-tab" onClick={() => toast(UNSUPPORTED)}>
+        <button key={t.label} type="button" className="hm-tab">
           <TabIcon name={t.icon} />
           <span>{t.label}</span>
         </button>
       ))}
-      <button type="button" className="hm-tab" onClick={() => toast(UNSUPPORTED)}>
+      <button type="button" className="hm-tab">
         <span key={theme.label} className="hm-tab__swap">
           <TabIcon name={theme.icon} />
           <span>{theme.label}</span>

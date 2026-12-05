@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { api } from "../api/client";
 import type { TransferResult } from "../api/types";
-import { Art, Header, HeaderNav, Screen, UNSUPPORTED, useToast } from "./common";
+import { Art, Header, HeaderNav, Screen } from "./common";
 import { formatAccountNumber, formatAmount, formatWon } from "./bank";
 import { useLoadingWhile } from "./loading";
 import { useNav } from "./nav";
@@ -25,7 +25,6 @@ export default function DemoDone() {
 
 function DoneView({ result, draft }: { result: TransferResult; draft: SendDraft }) {
   const { go } = useNav();
-  const toast = useToast();
   const { transaction: t, account } = result;
   const [entering, setEntering] = useState(true);
   const [expanded, setExpanded] = useState(true);
@@ -68,7 +67,6 @@ function DoneView({ result, draft }: { result: TransferResult; draft: SendDraft 
     }
   };
 
-  const share = () => toast.show(UNSUPPORTED);
 
   const leave = (to: string, replace = false) => {
     if (leaveTimers.current.length) return;
@@ -130,7 +128,7 @@ function DoneView({ result, draft }: { result: TransferResult; draft: SendDraft 
                 <Art name="mail" />
                 메시지카드
               </button>
-              <button type="button" className="dn-share__btn" onClick={share}>
+              <button type="button" className="dn-share__btn">
                 <Art name="share" size={18} stroke={1.6} />
                 공유하기
               </button>
@@ -215,7 +213,6 @@ function DoneView({ result, draft }: { result: TransferResult; draft: SendDraft 
             </button>
           </div>
         </div>
-        {toast.node}
       </Screen>
     </>
   );
