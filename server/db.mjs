@@ -2,7 +2,10 @@ import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SEED_ACCOUNT, SEED_DIRECTORY, SEED_USER, buildSeedTransactions } from "./seed.mjs";
+import * as demoSeed from "./seed/demo.mjs";
+import * as beanSeed from "./seed/bean.mjs";
+
+const SEEDS = { demo: demoSeed, bean: beanSeed };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -62,7 +65,7 @@ export function openDb(app) {
   db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
   db.exec(SCHEMA);
   const seeded = db.prepare("SELECT value FROM meta WHERE key = 'seeded'").get();
-  if (!seeded) seed(db);
+  if (!seeded) seed(db, app);
   return db;
 }
 
@@ -78,7 +81,8 @@ export function tx(db, fn) {
   }
 }
 
-export function seed(db) {
+export function seed(db, app) {
+  const { SEED_ACCOUNT, SEED_DIRECTORY, SEED_USER, buildSeedTransactions } = SEEDS[app] ?? demoSeed;
   tx(db, () => {
     db.exec("DELETE FROM transactions; DELETE FROM accounts; DELETE FROM directory; DELETE FROM favorites; DELETE FROM meta;");
     const a = SEED_ACCOUNT;

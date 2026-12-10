@@ -10,6 +10,14 @@ import DemoSend from "./demo/DemoSend";
 import DemoDone from "./demo/DemoDone";
 import DemoHistory from "./demo/DemoHistory";
 import DemoTxDetail, { DemoTxReceipt } from "./demo/DemoTxDetail";
+import BeanSplash from "./bean/BeanSplash";
+import BeanHome from "./bean/BeanHome";
+import BeanAccount from "./bean/BeanAccount";
+import BeanSend from "./bean/BeanSend";
+import BeanDone from "./bean/BeanDone";
+import BeanTxDetail, { BeanTxReceipt } from "./bean/BeanTxDetail";
+import { LoadingLayer as BeanLoadingLayer, PushBanner as BeanPushBanner } from "./bean/common";
+import { NavLoadingRelease as BeanNavLoadingRelease } from "./bean/nav";
 
 const APP = import.meta.env.VITE_APP ?? "demo";
 
@@ -48,7 +56,33 @@ function DemoApp() {
   );
 }
 
+function BeanApp() {
+  const [splash, setSplash] = useState(shouldShowSplash);
+  const endSplash = useCallback(() => setSplash(false), []);
+  return (
+    <>
+      <PhoneFrame>
+        <Routes>
+          <Route path="/" element={<BeanHome />} />
+          <Route path="/account/:accountId" element={<BeanAccount />} />
+          <Route path="/send" element={<BeanSend />} />
+          <Route path="/send/done" element={<BeanDone />} />
+          <Route path="/tx/:id" element={<BeanTxDetail />} />
+          <Route path="/tx/:id/receipt" element={<BeanTxReceipt />} />
+          <Route path="*" element={<BeanHome />} />
+        </Routes>
+        <BeanNavLoadingRelease />
+        {splash && <BeanSplash onDone={endSplash} />}
+        <BeanLoadingLayer />
+        <BeanPushBanner />
+      </PhoneFrame>
+      <DevPanel />
+    </>
+  );
+}
+
 export default function App() {
   if (APP === "demo") return <DemoApp />;
+  if (APP === "bean") return <BeanApp />;
   return <p style={{ padding: 24 }}>알 수 없는 앱: {APP}</p>;
 }

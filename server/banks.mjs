@@ -1,9 +1,11 @@
 export const APP_BANKS = {
   demo: "demo",
+  bean: "bean",
 };
 
 export const BANKS = [
   { code: "demo", name: "실습은행", short: "실습", color: "#FFBC00", textColor: "#3C2A00", mark: "실" },
+  { code: "bean", name: "콩뱅크", short: "콩뱅크", color: "#FEE500", textColor: "#191919", mark: "콩" },
   { code: "kakao", name: "카카오뱅크", short: "카카오뱅크", color: "#FFE300", textColor: "#3C1E1E", mark: "B" },
   { code: "toss", name: "토스뱅크", short: "토스뱅크", color: "#0064FF", textColor: "#FFFFFF", mark: "T" },
   { code: "kbank", name: "케이뱅크", short: "케이뱅크", color: "#1A1F71", textColor: "#FFFFFF", mark: "K" },

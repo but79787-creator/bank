@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ApiError, api, devApi } from "../api/client";
 import type { Bank, DevState, Transaction, TxStatus } from "../api/types";
-import { formatAccountNumber, formatWon } from "../demo/bank";
-import { emitDataChanged, useDataVersion } from "../demo/notify";
+import { formatAccountNumber, formatWon } from "../shared/format";
+import { emitDataChanged, useDataVersion } from "../shared/dataVersion";
 import "./dev-panel.css";
 
-const RECORDING_CLOCK = "2026-11-18 15:45:00";
 const MAX_PIN_FAILS = 5;
 const POLL_MS = 2000;
 const GRADES = ["패밀리", "베스트", "그랜드", "프리미엄", "MVP"];
-const KINDS = ["스마트출금", "스마트입금", "체크카드", "오픈뱅킹", "자동이체", "자동입금", "전자금융", "타행이체", "ATM출금", "이자"];
+const KINDS = ["스마트출금", "스마트입금", "이체", "정산금", "체크카드", "오픈뱅킹", "자동이체", "자동입금", "전자금융", "타행이체", "ATM출금", "이자"];
 const PAIRED_KIND: Record<string, Record<"in" | "out", string>> = {
   스마트입금: { in: "스마트입금", out: "스마트출금" },
   스마트출금: { in: "스마트입금", out: "스마트출금" },
@@ -186,7 +185,7 @@ function ClockSection({ state, offset }: { state: DevState; offset: number }) {
   }, []);
 
   const mode =
-    state.clock === "real" ? "실제 시각" : state.clock === RECORDING_CLOCK ? "녹화 시각부터 진행" : `${state.clock}부터 진행`;
+    state.clock === "real" ? "실제 시각" : state.clock === state.defaultClock ? "녹화 시각부터 진행" : `${state.clock}부터 진행`;
 
   const applyCustom = (e: FormEvent) => {
     e.preventDefault();
@@ -212,9 +211,9 @@ function ClockSection({ state, offset }: { state: DevState; offset: number }) {
           type="button"
           className="dp-btn"
           disabled={runner.busy}
-          onClick={() => setClock(RECORDING_CLOCK, "녹화 시각으로 맞췄습니다.")}
+          onClick={() => setClock(state.defaultClock, "녹화 시각으로 맞췄습니다.")}
         >
-          녹화 시각(2026-11-18 15:45:00)으로
+          녹화 시각({state.defaultClock})으로
         </button>
         <button type="button" className="dp-btn" disabled={runner.busy} onClick={() => setClock("real", "실제 시각으로 맞췄습니다.")}>
           실제 시각

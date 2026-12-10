@@ -8,6 +8,10 @@
     "build:demo": "tsc --noEmit && vite build --mode demo",
     "start:demo": "npm run build:demo && node server/index.mjs --app demo --serve",
     "server:demo": "node server/index.mjs --app demo",
+    "dev:bean": "concurrently -k -n web,api -c yellow,cyan \"vite --mode bean\" \"node server/index.mjs --app bean\"",
+    "build:bean": "tsc --noEmit && vite build --mode bean",
+    "start:bean": "npm run build:bean && node server/index.mjs --app bean --serve",
+    "server:bean": "node server/index.mjs --app bean",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

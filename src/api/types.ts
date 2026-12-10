@@ -91,6 +91,7 @@ export type TransferResult = { transaction: Transaction; account: Account };
 
 export type DevState = {
   clock: string;
+  defaultClock: string;
   now: string;
   user: { name: string; grade: string };
   accounts: (Account & { pinFailCount: number })[];

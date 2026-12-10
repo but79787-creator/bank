@@ -30,13 +30,4 @@ export function usePushNotice() {
   return useSyncExternalStore(subscribe, () => current);
 }
 
-// Bumped whenever balances/transactions change (transfer, dev panel), so
-// mounted screens can refetch by listing the version in their effect deps.
-let dataVersion = 0;
-export function emitDataChanged() {
-  dataVersion += 1;
-  emit();
-}
-export function useDataVersion() {
-  return useSyncExternalStore(subscribe, () => dataVersion);
-}
+export { emitDataChanged, useDataVersion } from "../shared/dataVersion";

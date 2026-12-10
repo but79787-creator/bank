@@ -3,7 +3,7 @@ import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { openDb, seed, tx } from "./db.mjs";
-import { BANKS, findBank } from "./banks.mjs";
+import { APP_BANKS, BANKS, findBank } from "./banks.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -12,10 +12,12 @@ const argValue = (name, fallback) => {
   return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : fallback;
 };
 const APP = argValue("app", process.env.APP ?? "demo");
-const PORTS = { demo: 8788 };
+const PORTS = { demo: 8788, bean: 8789 };
+const TX_KIND = { demo: { out: "스마트출금", in: "스마트입금" }, bean: { out: "이체", in: "이체" } };
 const PORT = Number(argValue("port", process.env.PORT ?? PORTS[APP] ?? 8788));
 const SERVE = args.includes("--serve");
-const DEFAULT_CLOCK = "2026-11-18 15:45:00";
+const DEFAULT_CLOCKS = { demo: "2026-11-18 15:45:00", bean: "2026-12-09 16:15:28" };
+const DEFAULT_CLOCK = DEFAULT_CLOCKS[APP] ?? DEFAULT_CLOCKS.demo;
 const MAX_PIN_FAILS = 5;
 
 const db = openDb(APP);
@@ -125,8 +127,10 @@ class HttpError extends Error {
 const app = express();
 app.use(express.json());
 
+const txKind = TX_KIND[APP] ?? TX_KIND.demo;
+
 app.get("/api/app", (_req, res) => {
-  const bank = findBank("demo");
+  const bank = findBank(APP_BANKS[APP] ?? APP);
   res.json({
     app: APP,
     bank,
@@ -258,16 +262,16 @@ app.post("/api/transfers", (req, res) => {
     db.prepare("UPDATE accounts SET balance = ? WHERE id = ?").run(newBalance, from.id);
     const ins = db.prepare(
       `INSERT INTO transactions (account_id, occurred_at, kind, title, direction, amount, balance_after, bank_code, account_number, holder_name, recipient_display, my_display, memo)
-       VALUES (?, ?, '스마트출금', ?, 'out', ?, ?, ?, ?, ?, ?, ?, ?)`
-    ).run(from.id, at, mDisp.slice(0, 20), amount, newBalance, bankCode, acct, holder, rDisp.slice(0, 20), mDisp.slice(0, 20), typeof memo === "string" && memo ? memo.slice(0, 20) : null);
+       VALUES (?, ?, ?, ?, 'out', ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run(from.id, at, txKind.out, mDisp.slice(0, 20), amount, newBalance, bankCode, acct, holder, rDisp.slice(0, 20), mDisp.slice(0, 20), typeof memo === "string" && memo ? memo.slice(0, 20) : null);
 
     if (own) {
       const ownNew = own.balance + amount;
       db.prepare("UPDATE accounts SET balance = ? WHERE id = ?").run(ownNew, own.id);
       db.prepare(
         `INSERT INTO transactions (account_id, occurred_at, kind, title, direction, amount, balance_after, bank_code, account_number, holder_name)
-         VALUES (?, ?, '스마트입금', ?, 'in', ?, ?, ?, ?, ?)`
-      ).run(own.id, at, rDisp.slice(0, 20), amount, ownNew, from.bank_code, digits(from.number), from.owner_name);
+         VALUES (?, ?, ?, ?, 'in', ?, ?, ?, ?, ?)`
+      ).run(own.id, at, txKind.in, rDisp.slice(0, 20), amount, ownNew, from.bank_code, digits(from.number), from.owner_name);
     }
     return { id: Number(ins.lastInsertRowid) };
   });
@@ -283,6 +287,7 @@ app.post("/api/transfers", (req, res) => {
 app.get("/api/dev/state", (_req, res) => {
   res.json({
     clock: clockStart() ?? "real",
+    defaultClock: DEFAULT_CLOCK,
     now: nowKst(),
     user: { name: getMeta("userName"), grade: getMeta("userGrade") },
     accounts: db.prepare("SELECT * FROM accounts ORDER BY sort, id").all().map((a) => ({ ...mapAccount(a), pinFailCount: a.pin_fail_count })),
@@ -417,7 +422,7 @@ app.post("/api/dev/directory", (req, res) => {
 });
 
 app.post("/api/dev/reset", (_req, res) => {
-  seed(db);
+  seed(db, APP);
   bootEpoch = Date.now();
   res.json({ ok: true });
 });
