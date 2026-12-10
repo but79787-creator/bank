@@ -1,0 +1,406 @@
+/* Shared tokens and building blocks for every bean screen. Screen-specific
+   rules live in bean-<screen>.css next to the screen's tsx. */
+:root {
+  --b-yellow: #fee500;
+  --b-yellow-press: #f3da00;
+  --b-ink: #191919;
+  --b-bg-gray: #f7f7f5;
+  --b-text: #191919;
+  --b-text-sub: #767679;
+  --b-text-weak: #a4a4a7;
+  --b-line: #ededec;
+  --b-blue: #3875ea;
+  --b-red: #e0364a;
+  --b-header-h: 52px;
+}
+
+.b-screen {
+  position: absolute;
+  inset: 0;
+  padding-top: var(--status-h);
+  background: #fff;
+  color: var(--b-text);
+  font-family: Pretendard, "Pretendard Variable", -apple-system, sans-serif;
+  letter-spacing: -0.3px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-font-smoothing: antialiased;
+}
+.b-screen::-webkit-scrollbar {
+  display: none;
+}
+
+/* Zero-specificity resets so any class rule overrides them. */
+:where(.b-screen, .sheet) :where(button, input) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+:where(.b-screen, .sheet) :where(button) {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.b-header {
+  position: relative;
+  height: var(--b-header-h);
+  display: flex;
+  align-items: center;
+  padding: 2px 20px 0 18px;
+  background: inherit;
+}
+.b-header__back {
+  width: 24px;
+  height: 32px;
+  margin-right: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+}
+.b-header__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--b-ink);
+  letter-spacing: -0.5px;
+}
+.b-header__right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.b-iconbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+}
+
+.b-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.45);
+}
+.b-loading__mark {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 36.5px);
+  width: 54px;
+  height: 54px;
+  margin-left: -26px;
+  border-radius: 50%;
+  background: var(--b-yellow);
+}
+.b-loading__figure {
+  position: absolute;
+  left: 13px;
+  bottom: 12px;
+  width: 28px;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(25, 25, 25, 0.78);
+  transform-origin: 50% 100%;
+  animation: b-loading-sway 1.07s ease-in-out infinite alternate;
+}
+.b-loading__dots {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 31px);
+  margin-left: -17.4px;
+  display: flex;
+  gap: 3.5px;
+}
+.b-loading__dots i {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.03);
+}
+.b-loading__dots i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  animation: 1.08s linear infinite;
+}
+.b-loading__dots i:nth-child(1)::after {
+  animation-name: b-dot-1;
+}
+.b-loading__dots i:nth-child(2)::after {
+  animation-name: b-dot-2;
+}
+.b-loading__dots i:nth-child(3)::after {
+  animation-name: b-dot-3;
+}
+@keyframes b-dot-1 {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+@keyframes b-dot-2 {
+  0%,
+  50%,
+  100% {
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+}
+@keyframes b-dot-3 {
+  0%,
+  25%,
+  75%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes b-loading-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+.b-push {
+  position: absolute;
+  top: 56.7px;
+  left: 8px;
+  right: 6px;
+  height: 75px;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  padding: 0 17px 0 13.6px;
+  border-radius: 21px;
+  background: rgba(30, 30, 28, 0.82);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  color: #d9d9d9;
+  font-family: -apple-system, "SF Pro Text", Pretendard, sans-serif;
+  letter-spacing: -0.2px;
+  animation: b-push-in 730ms linear both;
+  cursor: pointer;
+}
+.b-push--out {
+  animation: b-push-out 215ms cubic-bezier(0.35, 0.15, 0.75, 0.75) both;
+}
+.b-push__icon {
+  position: relative;
+  flex: none;
+  width: 37px;
+  height: 37px;
+  margin-right: 11.4px;
+  border-radius: 8.7px;
+  transform: translateY(-0.7px);
+  background: var(--b-yellow);
+}
+.b-push__glyph {
+  position: absolute;
+  left: 10.5px;
+  top: 10.5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(25, 25, 25, 0.75);
+}
+.b-push__body {
+  min-width: 0;
+  flex: 1;
+  align-self: flex-start;
+  margin-top: 9.8px;
+}
+.b-push__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.b-push__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #e3e3e3;
+}
+.b-push__time {
+  flex: none;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: #9a9a9a;
+}
+.b-push__line {
+  font-size: 14.6px;
+  line-height: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@keyframes b-push-in {
+  0% {
+    opacity: 0.35;
+    filter: blur(4px);
+    transform: translateY(-21px) scale(0.64, 0.37);
+  }
+  13% {
+    opacity: 1;
+    filter: none;
+    transform: translateY(-1px) scale(0.89, 1.02);
+  }
+  23% {
+    transform: translateY(8px) scale(0.98, 1.03);
+  }
+  32% {
+    transform: translateY(10px) scale(1.02, 1.02);
+  }
+  45% {
+    transform: translateY(8px) scale(1.035, 1);
+  }
+  60% {
+    transform: translateY(3px) scale(1.03, 1);
+  }
+  80% {
+    transform: translateY(0.5px) scale(1.012, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes b-push-out {
+  to {
+    transform: translateY(-140px);
+  }
+}
+
+.b-bankbadge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: Pretendard, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.b-toggle {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.b-toggle__track {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 36px;
+  height: 12px;
+  border-radius: 6px;
+  background: #d9d9d9;
+  transition: background 160ms;
+}
+.b-toggle--on .b-toggle__track {
+  left: 0;
+  background: #e8d24a;
+}
+.b-toggle__knob {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #c8c8c6;
+  box-shadow: 0 1.5px 2.5px rgba(0, 0, 0, 0.14);
+  transition: transform 160ms ease;
+}
+.b-toggle--on .b-toggle__knob {
+  border-color: var(--b-yellow-press);
+  transform: translateX(19px);
+}
+
+.b-btn-primary {
+  display: block;
+  width: 100%;
+  height: 69px;
+  padding: 0 0 13px;
+  border: 0;
+  background: var(--b-yellow);
+  color: var(--b-ink);
+  font-family: inherit;
+  font-size: 19.5px;
+  font-weight: 700;
+  line-height: 57px;
+  letter-spacing: -0.5px;
+  cursor: pointer;
+}
+.b-btn-primary:active {
+  background: var(--b-yellow-press);
+}
+.b-btn-primary:disabled {
+  background: #f1f1f1;
+  color: #bbb;
+  cursor: default;
+}
+
+.b-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  z-index: 30;
+  transform: translateX(-50%);
+  padding: 11px 18px;
+  border-radius: 22px;
+  background: rgba(25, 25, 25, 0.88);
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: b-toast 1.8s ease both;
+}
+@keyframes b-toast {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

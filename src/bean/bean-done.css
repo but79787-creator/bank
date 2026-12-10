@@ -1,0 +1,252 @@
+.bd.b-screen {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.bd-card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 14px 20px 0;
+  padding: 14px 18px 15px;
+  border-radius: 14px;
+  background: #fbfbfa;
+  box-shadow: 0 3px 14px rgba(25, 25, 25, 0.08);
+  font-size: 13.5px;
+  line-height: 19px;
+  color: #45484a;
+  animation: bd-card-in 420ms cubic-bezier(0.25, 0.7, 0.3, 1) 550ms both;
+}
+.bd-card__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--b-ink);
+}
+@keyframes bd-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+}
+
+.bd-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.bd-check {
+  margin-top: 38px;
+  color: #1cd0a3;
+  animation: bd-check-in 360ms cubic-bezier(0.3, 0.9, 0.4, 1) both;
+}
+@keyframes bd-check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.bd-headline {
+  margin: 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 21px;
+  line-height: 29px;
+  letter-spacing: -0.4px;
+  font-weight: 700;
+  color: var(--b-ink);
+  text-align: center;
+}
+.bd-headline__amount {
+  color: var(--b-blue);
+}
+.bd-headline__rest {
+  color: var(--b-ink);
+}
+
+.bd-acct {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--b-text-sub);
+  letter-spacing: -0.3px;
+}
+.bd-acct svg {
+  color: var(--b-text-weak);
+  margin-left: 1px;
+}
+
+.bd-memo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin-top: 26px;
+  padding: 0 16px;
+  border-radius: 18px;
+  background: var(--b-bg-gray);
+  font-size: 13.5px;
+  color: var(--b-text-sub);
+}
+
+.bd-ad {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #e9f1ff;
+  text-align: left;
+}
+.bd-ad__tag {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  padding: 1px 5px;
+  border: 1px solid rgba(69, 72, 74, 0.3);
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--b-text-weak);
+}
+.bd-ad__text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bd-ad__sub {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--b-blue);
+}
+.bd-ad__title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--b-ink);
+}
+.bd-ad__art {
+  flex: none;
+}
+
+.bd-peek {
+  flex: none;
+  width: 100%;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bd-peek__handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e2e2e0;
+}
+
+.bd-bottom {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  margin: 0 20px 24px;
+}
+.bd-share {
+  flex: none;
+  width: 74px;
+  height: 69px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #2b2d3a;
+  color: #fff;
+}
+.bd-confirm.bd-confirm {
+  flex: 1;
+  width: auto;
+  border-radius: 14px;
+}
+
+.bd-sheet .sheet__panel {
+  padding: 8px 20px 26px;
+}
+.bd-sheet__handle {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 2px auto 14px;
+  border-radius: 2px;
+  background: #e2e2e0;
+}
+.bd-sheet__head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bd-sheet__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--b-ink);
+}
+.bd-sheet__name svg {
+  color: var(--b-text-weak);
+}
+.bd-sheet__date {
+  font-size: 13px;
+  color: var(--b-text-weak);
+}
+
+.bd-sheet__actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 18px;
+}
+.bd-sheet__btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--b-bg-gray);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--b-ink);
+}
+
+.bd-fields {
+  margin: 20px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--b-line);
+}
+.bd-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  font-size: 14px;
+}
+.bd-field dt {
+  color: var(--b-text-weak);
+}
+.bd-field dd {
+  margin: 0;
+  color: #3d3d3d;
+  font-weight: 500;
+}

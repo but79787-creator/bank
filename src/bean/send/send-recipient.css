@@ -1,0 +1,353 @@
+.bsr.b-screen {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bsr-topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 2px 20px 0;
+}
+.bsr-topbar .b-iconbtn {
+  color: var(--b-ink);
+}
+
+.bsr-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 20px 0 22px;
+}
+.bsr-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.6px;
+  color: var(--b-ink);
+}
+.bsr-ai {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 13px;
+  border: 1.5px solid #e3e3e0;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--b-text);
+  letter-spacing: -0.2px;
+}
+
+.bsr-search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 54px;
+  margin: 0 20px 0 22px;
+  padding: 0 0 2px;
+  border-bottom: 1px solid var(--b-line);
+  gap: 11px;
+}
+.bsr-search__icon {
+  flex: none;
+  color: #9a9a9a;
+}
+.bsr-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 15.5px;
+  letter-spacing: -0.3px;
+  color: var(--b-text);
+  caret-color: var(--b-text);
+}
+.bsr-search__input::placeholder {
+  color: #9c9c9c;
+}
+.bsr-camera {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--b-bg-gray);
+  color: #4c4c4c;
+}
+
+.bsr-tabs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 20px 0 22px;
+}
+.bsr-tab {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--b-text-sub);
+  letter-spacing: -0.3px;
+}
+.bsr-tab--on {
+  background: var(--b-bg-gray);
+  color: var(--b-ink);
+}
+
+.bsr-list {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 4px 20px 100px 22px;
+}
+.bsr-list::-webkit-scrollbar {
+  display: none;
+}
+
+.bsr-section {
+  margin: 12px 0 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--b-text-sub);
+  letter-spacing: -0.3px;
+}
+
+.bsr-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bsr-row {
+  position: relative;
+  height: 92px;
+  display: flex;
+  align-items: flex-start;
+}
+.bsr-row__main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 22px;
+  text-align: left;
+}
+.bsr-row__badge {
+  flex: none;
+  display: flex;
+  margin-right: 13px;
+}
+.bsr-row__badge--glyph .b-bankbadge {
+  font-weight: 900;
+}
+.bsr-row__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 2.5px;
+}
+.bsr-row__name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  color: var(--b-ink);
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bsr-row__acct {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 21px;
+  color: var(--b-text-sub);
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+.bsr-row__num {
+  letter-spacing: -0.6px;
+}
+.bsr-row__star {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbb;
+}
+.bsr-row__star--on {
+  color: var(--b-yellow-press);
+}
+
+.bsr-empty {
+  margin: 0;
+  padding: 70px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: #999;
+}
+
+.bsr-manual-slot {
+  position: absolute;
+  left: 22px;
+  right: 20px;
+  z-index: 2;
+  transition: top 160ms ease;
+}
+.bsr-manual {
+  width: 100%;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 11px rgba(0, 0, 0, 0.14);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--b-ink);
+  letter-spacing: -0.3px;
+}
+.bsr-manual__plus {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.bsr-manualsheet .sheet__panel {
+  max-height: 80%;
+}
+.bsr-manualsheet__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 4px 20px 0 24px;
+}
+.bsr-manualsheet__head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--b-ink);
+}
+.bsr-bankgrid {
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 2px 20px 18px;
+}
+.bsr-bankgrid::-webkit-scrollbar {
+  display: none;
+}
+.bsr-bankcell {
+  height: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 10px;
+  background: var(--b-bg-gray);
+  font-size: 12.5px;
+  color: var(--b-text);
+  letter-spacing: -0.3px;
+}
+.bsr-bankcell--on {
+  box-shadow: inset 0 0 0 1.5px var(--b-ink);
+}
+
+.bsr-numfield {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 20px 0;
+  padding-bottom: 14px;
+}
+.bsr-numfield__label {
+  font-size: 13px;
+  color: var(--b-text-sub);
+}
+.bsr-numfield__input {
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--b-line);
+  border-radius: 10px;
+  outline: 0;
+  font-size: 16px;
+  letter-spacing: -0.3px;
+  color: var(--b-ink);
+}
+.bsr-numfield__input::placeholder {
+  color: #aaa;
+}
+.bsr-manualsheet__submit {
+  border-radius: 0;
+}
+.bsr-manualsheet__submit:disabled {
+  background: #f1f1f1;
+  color: #bbb;
+}
+
+.bsr-alert {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 34px;
+  background: rgba(0, 0, 0, 0.45);
+  font-family: Pretendard, "Pretendard Variable", -apple-system, sans-serif;
+  letter-spacing: -0.3px;
+}
+.bsr-alert__box {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+.bsr-alert__msg {
+  margin: 0;
+  padding: 34px 20px 30px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #222;
+}
+.bsr-alert__ok {
+  display: block;
+  width: 100%;
+  height: 52px;
+  border: 0;
+  background: var(--b-yellow);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--b-ink);
+  cursor: pointer;
+}

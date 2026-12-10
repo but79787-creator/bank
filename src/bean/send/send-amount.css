@@ -1,0 +1,109 @@
+.ba.b-screen {
+  font-variant-numeric: tabular-nums;
+}
+
+.ba-header {
+  position: relative;
+}
+.ba-header .b-header__title {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.ba-caret {
+  display: inline-block;
+  font-size: 10px;
+  color: #8a8a8a;
+  transform: translateY(-1px);
+}
+.ba-cancel {
+  font-size: 15.5px;
+  color: #8a8a8a;
+  letter-spacing: -0.3px;
+}
+
+.ba-subtitle {
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--b-text-weak);
+  letter-spacing: -0.2px;
+}
+
+.ba-amount {
+  margin: 118px 0 0;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--b-ink);
+}
+
+.ba-source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 52px;
+  margin: 122px 20px 0;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--b-bg-gray);
+  font-size: 14px;
+  color: #4d4d50;
+  letter-spacing: -0.2px;
+}
+.ba-source svg {
+  flex: none;
+  color: #8a8a8d;
+}
+
+.ba-chips {
+  display: flex;
+  gap: 7px;
+  margin: 10px 20px 0;
+}
+.ba-chip {
+  flex: 1;
+  height: 42px;
+  border: 1.3px solid var(--b-line);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  color: #55575a;
+  letter-spacing: -0.3px;
+}
+.ba-chip:active {
+  background: var(--b-bg-gray);
+}
+
+.ba-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 58px;
+  margin-top: 12px;
+}
+.ba-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  font-weight: 500;
+  color: #222;
+}
+.ba-key:active {
+  background: var(--b-bg-gray);
+}
+.ba-key svg {
+  color: #222;
+}
+
+.ba-next.b-btn-primary {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
